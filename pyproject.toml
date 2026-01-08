@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.20"]
+build-backend = "hatchling.build"
+
+[project]
+name = "profile-gpt"
+version = "0.1.0"
+description = "AI-powered profile chatbot with OpenAI + Gradio"
+authors = [{ name = "Chandresh Rao" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.54,<2.0",
+    "gradio>=4.44,<5.0",
+    "pypdf>=4.0,<5.0",
+    "python-dotenv>=1.0,<2.0",
+    "requests>=2.32,<3.0",
+    "huggingface_hub>=0.20,<0.26",
+    "typer>=0.9,<1.0",
+]
+
+[tool.uv]
+managed = true
+
+[tool.hatch.build.targets.wheel]
+include = [
+    "app.py",
+    "config.py",
+    "tools.py",
+    "utils.py",
+    "notifications.py",
+]
+
+[tool.hatch.build.targets.editable]
+include = [
+    "app.py",
+    "config.py",
+    "tools.py",
+    "utils.py",
+    "notifications.py",
+]
